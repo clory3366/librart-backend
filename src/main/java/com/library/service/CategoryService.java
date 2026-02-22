@@ -1,0 +1,40 @@
+package com.library.service;
+
+import com.library.entity.Category;
+import java.util.List;
+
+/**
+ * 分类服务接口
+ */
+public interface CategoryService {
+
+    /**
+     * 创建分类
+     */
+    Category createCategory(Category category);
+
+    /**
+     * 更新分类
+     */
+    Category updateCategory(Long id, Category category);
+
+    /**
+     * 删除分类
+     */
+    void deleteCategory(Long id);
+
+    /**
+     * 根据ID获取分类
+     */
+    Category getCategoryById(Long id);
+
+    /**
+     * 获取所有分类
+     */
+    List<Category> getAllCategories();
+
+    /**
+     * 检查分类名是否存在
+     */
+    boolean existsByName(String name);
+}

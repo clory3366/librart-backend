@@ -1,0 +1,119 @@
+# ========================================
+# 智能图书馆推荐系统 - 应用配置文件
+# Spring Boot 3.5.10
+# ========================================
+
+spring:
+  application:
+    name: library-backend
+
+  # 数据源配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/library_system?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: 040822
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  # JPA配置
+  jpa:
+    database-platform: org.hibernate.dialect.MySQL8Dialect
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+        use_sql_comments: true
+
+  # Jackson配置
+  jackson:
+    time-zone: GMT+8
+    date-format: yyyy-MM-dd HH:mm:ss
+    default-property-inclusion: non_null
+
+  # 文件上传配置
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+  # ========================================
+  # Redis配置（新增）
+  # Spring Boot 3.x 必须写在 spring.data.redis 下
+  # ========================================
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password:              # 本地Redis无密码留空，有密码写在冒号后
+      database: 0            # 使用0号数据库
+      timeout: 3000ms        # 连接超时时间
+      lettuce:               # 使用Lettuce连接池（Spring Boot 3默认客户端）
+        pool:
+          max-active: 8      # 最大连接数
+          max-idle: 8        # 最大空闲连接
+          min-idle: 2        # 最小空闲连接
+          max-wait: -1ms     # 等待连接时间，-1表示无限等待
+
+  # 缓存配置（新增）
+  cache:
+    type: redis
+    redis:
+      time-to-live: 1800000  # 默认缓存过期时间30分钟（毫秒）
+      cache-null-values: false  # 不缓存null值，避免缓存穿透
+
+# 服务器配置
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+# JWT配置
+jwt:
+  secret: W8xKj2mP9qR5vY3nB7cF4tL6aH1eD0sZ
+  expiration: 86400000
+  header: Authorization
+  prefix: Bearer
+
+# 推荐系统配置
+recommendation:
+  item-based-cf:
+    neighbor-size: 20
+    min-similarity: 0.3
+  cold-start:
+    hot-book-count: 10
+    category-book-count: 5
+
+# Swagger配置
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+
+logging:
+  level:
+    root: INFO
+    com.library: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+  pattern:
+    console: '%d{yyyy-MM-dd HH:mm:ss} - %msg%n'
+    file: '%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n'
+  file:
+    name: logs/library-backend.log
+    max-size: 10MB
+    max-history: 30
+
+# 分页配置
+page:
+  default-size: 10
+  max-size: 100
